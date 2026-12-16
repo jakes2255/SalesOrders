@@ -199,7 +199,10 @@ class AdminService extends cds.ApplicationService {
       const { ID } = req.data || {};
       if(!ID) return req.reject(400, 'Employee ID is required');
       //update employee's role to next in Org.
-      await cds.run(UPDATE(Employees).set({ role: 'Senior' }).where({ ID }));
+      //await cds.run(UPDATE(Employees).set({ role: 'Senior' }).where({ ID }));
+      //check whether employee exists before updating
+      const result = await cds.run(UPDATE(Employees).set({ role: 'Senior' }).where({ ID }));
+      if (result === 0) return req.reject(404, `Employee ${ID} not found`);
       return { message: `Employee ${ID} is promoted successfully` };
     })
     this.on('showBPToast', async (req) => {
