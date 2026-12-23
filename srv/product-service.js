@@ -57,7 +57,7 @@ module.exports = cds.service.impl(async function () {
             const product = await SELECT.one.from(Products).where({ ID: product_ID });
 
             if (!product) {
-                req.error(400, req._('product.not_found_error', product_ID));
+                return req.reject(404, req._('product.not_found_error', product_ID));
             }
 
             const { inStock, stockQuantity, name } = product;
@@ -129,7 +129,7 @@ module.exports = cds.service.impl(async function () {
         const supplier = await SELECT.one.from(Suppliers).where({ ID: supplierId });
 
         if (!supplier) {
-            req.error(404, req._('supplier.id_not_found_error', supplierId));
+            return req.reject(404, req._('supplier.id_not_found_error', supplierId));
         }
 
         const products = await SELECT.from(Products).where({ supplier_ID: supplierId });
